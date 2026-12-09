@@ -1,0 +1,15 @@
+{
+  "name": "Mochi's World 2.0",
+  "short_name": "Mochi's World",
+  "description": "A cozy study timer and a little world for Mochi",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8fb",
+  "theme_color": "#f8dce8",
+  "icons": [
+    {"src":"assets/icon-512.jpg","sizes":"512x512","type":"image/jpeg","purpose":"any"}
+  ]
+}

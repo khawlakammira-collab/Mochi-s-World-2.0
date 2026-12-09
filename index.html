@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8dce8"><meta name="description" content="Mochi's World — مساحة لطيفة للدراسة والعناية بموشي">
+  <title>Mochi's World 2.0</title><link rel="manifest" href="manifest.json"><link rel="icon" href="assets/mochi-happy.jpg">
+  <style>
+    :root{--pink:#f5cddd;--pink2:#ffeaf1;--deep:#a65378;--ink:#684657;--cream:#fffaf7;--mint:#e6f4e9;--gold:#e9bd73}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 8%,#fff 0,transparent 32%),linear-gradient(145deg,#fff8fb,#f6e9f0 55%,#f8eee7);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+    main{width:min(1040px,94%);margin:0 auto;padding:24px 0 42px}header{text-align:center;margin:4px 0 20px}h1{font-size:clamp(1.8rem,5vw,2.6rem);color:#a65378;margin:0 0 4px}header p{margin:0;color:#967486}
+    .layout{display:grid;grid-template-columns:1fr 1fr;gap:17px}.card{background:#ffffffdf;border:1px solid #efd8e3;border-radius:25px;padding:20px;box-shadow:0 12px 32px #92506d12;backdrop-filter:blur(8px)}
+    .timer{text-align:center}.phase{font-weight:800;color:var(--deep);font-size:1.12rem}.clock{font-variant-numeric:tabular-nums;font-size:clamp(3.5rem,12vw,5.4rem);font-weight:850;letter-spacing:2px;line-height:1.2;margin:8px 0;color:#784b62}.track{height:11px;background:#f5e6ed;border-radius:20px;overflow:hidden;margin:14px 0 18px}.bar{height:100%;width:0;background:linear-gradient(90deg,#efb4cc,#bd7398);border-radius:20px;transition:width .25s}
+    .actions,.care{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}button{font:inherit;font-weight:750;border:0;border-radius:15px;padding:11px 15px;background:#f6e0e9;color:#814c66;cursor:pointer;box-shadow:0 2px 0 #e7c7d5;transition:transform .12s,filter .12s}button:active{transform:translateY(1px)}button.primary{background:linear-gradient(135deg,#c9799d,#ad5b81);color:white;box-shadow:0 3px 0 #984c70}button:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
+    .stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}.stat{min-width:125px;background:#fff4f8;border-radius:15px;padding:10px}.stat strong{display:block;color:#a65378;font-size:1.25rem}.hint{font-size:.9rem;line-height:1.65;color:#957d8b;margin:14px 0 0}.break-note{margin-top:13px;padding:12px;border-radius:15px;background:#edf8f0;color:#52755d}
+    .pet-card{text-align:center}.pet-card h2{margin:0;color:#a65378}.scene{height:330px;border-radius:21px;overflow:hidden;position:relative;margin:12px 0;background:linear-gradient(#fff3f8,#f4dfd5);box-shadow:inset 0 0 0 1px #f0d6e2}.scene img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:center 48%;transition:opacity .2s,transform .3s}.scene img.study{object-position:center 42%}.scene img.eating{object-fit:contain;background:#f7e8ec;padding:8px}.scene img.round{transform:scale(1.08)}.mood{font-weight:750;color:#9d5b7b;min-height:28px}.care{margin-top:11px}.inventory{margin-top:13px;background:#fff5f8;border-radius:14px;padding:10px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}.inventory strong{color:#a65378}.secondary-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px}.secondary-actions button{font-size:.9rem;padding:8px 12px}.modal-backdrop{position:fixed;inset:0;background:#39222e77;display:grid;place-items:center;padding:18px;z-index:10}.modal{width:min(390px,100%);background:#fffafd;border-radius:23px;padding:22px;text-align:center;box-shadow:0 18px 60px #381d2c44}.modal h3{margin:0 0 8px;color:#a65378}.modal p{line-height:1.6;color:#866c7a}.modal[hidden],.modal-backdrop[hidden]{display:none}.sound{position:absolute;left:13px;top:13px;border-radius:50%;width:40px;height:40px;padding:0;background:#ffffffd9;z-index:2}
+    footer{text-align:center;color:#a18896;font-size:.82rem;margin-top:17px}@media(max-width:720px){main{padding-top:16px}.layout{grid-template-columns:1fr}.card{padding:16px}.scene{height:285px}.clock{font-size:4rem}}@media(max-width:380px){.scene{height:245px}.actions button{padding:10px 12px}}
+  </style>
+</head>
+<body><main>
+  <header><h1>🌸 Mochi's World 2.0</h1><p>ندرس معًا، ثم نأخذ استراحة لطيفة مع موشي 🐾</p></header>
+  <div class="layout">
+    <section class="card timer" aria-label="مؤقت الدراسة">
+      <div class="phase" id="phase">📚 وقت الدراسة</div><div class="clock" id="clock" aria-live="off">50:00</div>
+      <div class="track"><div class="bar" id="bar"></div></div>
+      <div class="actions"><button class="primary" id="start">ابدئي</button><button id="pause" disabled>إيقاف مؤقت</button><button id="reset">إعادة</button></div>
+      <div class="actions" style="margin-top:9px"><button id="skip">تخطي المرحلة</button></div>
+      <div class="stats"><div class="stat"><strong id="cycles">0</strong>جلسات مكتملة</div><div class="stat"><strong id="total">0 دقيقة</strong>وقت الدراسة</div></div>
+      <p class="hint">50 دقيقة دراسة ثم 10 دقائق استراحة. يبدأ الطور التالي تلقائيًا عند انتهاء الوقت، ويمكنك الإيقاف والاستئناف في أي لحظة.</p>
+      <div class="break-note" id="breakNote" hidden>🌷 انتهت جلسة الدراسة! هذه استراحتك للاعتناء بموشي.</div>
+    </section>
+    <section class="card pet-card">
+      <h2>موشي الصغيرة 🐱</h2>
+      <div class="scene"><button class="sound" id="sound" title="تشغيل صوت موشي" aria-label="تشغيل صوت موشي">🔊</button>
+        <img id="petImage" class="study" src="assets/mochi-rest.jpg" alt="موشي القطة البيضاء fluffy في غرفتها الوردية">
+      </div>
+      <div class="mood" id="mood">موشي تنتظرك لتبدئي أول جلسة 💗</div>
+      <div class="care"><button id="feed" disabled>🐟 أطعمي موشي</button><button id="pet" disabled>💗 دلّليها</button><button id="play" disabled>🧶 العبي معها</button></div>
+      <div class="inventory"><span>السمك: <strong id="fish">2</strong> 🐟</span><span>المجمّد: <strong id="frozen">0</strong> ❄️</span></div>
+      <div class="secondary-actions"><button id="freeze" disabled>❄️ جمّدي سمكة</button><button id="thaw" disabled>🐟 أخرجي سمكة</button></div>
+      <p class="hint">أثناء الدراسة تجلس موشي أمام مكتبها. في الاستراحة يمكنك إطعامها أو تدليلها أو اللعب معها.</p>
+    </section>
+  </div>
+  <footer>صُنع بحب لموشي ولجلسات دراسة هادئة ✨</footer>
+</main>
+<div class="modal-backdrop" id="modal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h3 id="modalTitle">الثلاجة الصغيرة ❄️</h3><p id="modalText">احتفظي بالسمك هنا ليبقى طعامًا لموشي.</p><button class="primary" id="closeModal">حسنًا</button></div></div>
+<script>
+(() => {
+  'use strict';
+  const STUDY = 50 * 60, REST = 10 * 60;
+  const $ = id => document.getElementById(id);
+  const state = { phase:'study', remaining:STUDY, running:false, cycles:0, studied:0, fish:2, frozen:0, last:0, interval:null, eatTimeout:null };
+  const img = $('petImage');
+  function format(seconds){const n=Math.max(0,Math.ceil(seconds));return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;}
+  function save(){try{localStorage.setItem('mochi-world-save',JSON.stringify({phase:state.phase,remaining:state.remaining,cycles:state.cycles,studied:state.studied,fish:state.fish,frozen:state.frozen}));}catch(e){}}
+  function load(){try{const d=JSON.parse(localStorage.getItem('mochi-world-save')||'null');if(!d)return;if(['study','rest'].includes(d.phase))state.phase=d.phase;if(Number.isFinite(d.remaining))state.remaining=Math.max(0,Math.min(state.phase==='study'?STUDY:REST,d.remaining));for(const k of ['cycles','studied','fish','frozen'])if(Number.isFinite(d[k]))state[k]=Math.max(0,d[k]);}catch(e){}}
+  function setMood(text){$('mood').textContent=text;}
+  function showImage(which){img.className=which;img.src=`assets/mochi-${which==='study'?'study':which==='eating'?'eat':which==='happy'?'happy':'rest'}.jpg`;}
+  function render(){
+    const isStudy=state.phase==='study', duration=isStudy?STUDY:REST;
+    $('phase').textContent=isStudy?'📚 وقت الدراسة':'☕ وقت الاستراحة';$('clock').textContent=format(state.remaining);
+    $('bar').style.width=`${Math.max(0,Math.min(100,(1-state.remaining/duration)*100))}%`;
+    $('cycles').textContent=state.cycles;$('total').textContent=`${Math.floor(state.studied/60)} دقيقة`;
+    $('fish').textContent=state.fish;$('frozen').textContent=state.frozen;
+    $('breakNote').hidden=isStudy;
+    $('start').disabled=state.running;$('pause').disabled=!state.running;
+    $('start').textContent=state.phase==='rest'?'استئناف الاستراحة':'ابدئي';
+    for(const id of ['feed','pet','play'])$(id).disabled=isStudy;
+    $('freeze').disabled=isStudy||state.fish<1;$('thaw').disabled=isStudy||state.frozen<1;
+    if(isStudy){showImage('study');setMood(state.running?'موشي جالسة أمام مكتبها وتدرس معك 📖':'موشي مستعدة للدراسة معك!');}
+    else if(img.dataset.mode!=='eating'&&img.dataset.mode!=='happy'){showImage('rest');setMood('وقت الاستراحة! موشي سعيدة بوجودك 💗');}
+    img.dataset.mode=img.dataset.mode||'';save();
+  }
+  function transition(){
+    if(state.phase==='study'){state.cycles++;state.phase='rest';state.remaining=REST;showImage('rest');setMood('أحسنتِ! حان وقت العناية بموشي 🌸');}
+    else{state.phase='study';state.remaining=STUDY;showImage('study');setMood('انتهت الاستراحة، لنبدأ جلسة جديدة!');}
+    img.dataset.mode='';render();
+  }
+  function tick(){if(!state.running)return;const now=Date.now();let delta=Math.max(0,(now-state.last)/1000);state.last=now;
+    while(delta>0){const used=Math.min(delta,state.remaining);state.remaining-=used;if(state.phase==='study')state.studied+=used;delta-=used;if(state.remaining<=0){transition();if(delta<=0)break;}else break;}
+    if(state.remaining<=0)state.remaining=0;render();
+  }
+  function start(){if(state.running)return;state.running=true;state.last=Date.now();state.interval=setInterval(tick,200);render();}
+  function pause(){if(!state.running)return;tick();state.running=false;clearInterval(state.interval);state.interval=null;state.last=0;render();setMood('أخذنا استراحة قصيرة من المؤقت. يمكنك الاستئناف متى شئتِ.');}
+  function reset(){if(state.running){clearInterval(state.interval);state.running=false;}state.phase='study';state.remaining=STUDY;state.cycles=0;state.studied=0;img.dataset.mode='';showImage('rest');setMood('تمت إعادة المؤقت. موشي جاهزة!');render();}
+  $('start').addEventListener('click',start);$('pause').addEventListener('click',pause);$('reset').addEventListener('click',reset);
+  $('skip').addEventListener('click',()=>{transition();if(state.running)state.last=Date.now();});
+  $('feed').addEventListener('click',()=>{if(state.phase!=='rest'||state.fish<1)return;state.fish--;img.dataset.mode='eating';showImage('eating');img.classList.add('round');setMood('موشي تأكل سمكتها… أصبحت ممتلئة ومستديرة قليلًا 🥹');render();img.dataset.mode='eating';img.classList.add('round');clearTimeout(state.eatTimeout);state.eatTimeout=setTimeout(()=>{img.dataset.mode='';showImage('rest');setMood('موشي سعيدة وشبعانة! 💗');},4200);});
+  $('pet').addEventListener('click',()=>{if(state.phase!=='rest')return;img.dataset.mode='happy';showImage('happy');setMood('خررر… موشي سعيدة بالتدليل وتشكرك 💗');});
+  $('play').addEventListener('click',()=>{if(state.phase!=='rest')return;img.dataset.mode='happy';showImage('happy');setMood('موشي تلعب بكرتها الصوفية بحماس! 🧶');});
+  function modal(message){$('modalText').textContent=message;$('modal').hidden=false;}
+  $('freeze').addEventListener('click',()=>{if(state.phase!=='rest'||state.fish<1)return;state.fish--;state.frozen++;render();modal('تم حفظ سمكة في المجمّد. بقيت سمكة محفوظة لموشي ❄️');});
+  $('thaw').addEventListener('click',()=>{if(state.phase!=='rest'||state.frozen<1)return;state.frozen--;state.fish++;render();modal('أخرجنا سمكة من المجمّد وأصبحت جاهزة لإطعام موشي 🐟');});
+  $('closeModal').addEventListener('click',()=>$('modal').hidden=true);$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').hidden=true;});
+  // A small synthesized meow using Web Audio; no external sound file or network needed.
+  function meow(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C();const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type='triangle';f.type='lowpass';f.frequency.value=1700;o.frequency.setValueAtTime(620,c.currentTime);o.frequency.exponentialRampToValueAtTime(390,c.currentTime+.18);o.frequency.exponentialRampToValueAtTime(540,c.currentTime+.34);g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.13,c.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.48);o.connect(f);f.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.5);o.onended=()=>c.close();}catch(e){}}
+  $('sound').addEventListener('click',meow);
+  load();render();
+  if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script></body></html>
